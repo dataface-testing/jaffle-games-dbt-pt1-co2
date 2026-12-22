@@ -1,0 +1,23 @@
+title: "Studio Net Revenue"
+source: ./data/studio_revenue.csv
+text: |
+  Monthly studio net revenue from the dbt studio KPI mart, August 2025 through August 5, 2026. August 2026 is a partial month.
+queries:
+  studio_revenue:
+    sql: |
+      SELECT month, studio_net_revenue_usd
+      FROM studio_revenue
+      ORDER BY month
+    formats:
+      studio_net_revenue_usd: currency_full
+charts:
+  revenue_trend:
+    query: studio_revenue
+    type: line
+    title: "Studio Net Revenue by Month"
+    x: month
+    y: studio_net_revenue_usd
+    y_label: "USD"
+    alt: "Studio net revenue peaked at $420.99 in July 2026. August 2026 is a partial month through August 5."
+rows:
+  - revenue_trend
